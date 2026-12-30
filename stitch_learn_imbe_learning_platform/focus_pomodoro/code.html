@@ -1,0 +1,537 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus / Pomodoro — Learn Imbe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'void': '#08090D',
+        'on-void': '#F5F7FB',
+        'surface': '#10121A',
+        'on-surface': '#F5F7FB',
+        'surface-elevated': '#191B23',
+        'on-surface-elevated': '#F5F7FB',
+        'surface-container': '#2E3039',
+        'on-surface-container': '#F5F7FB',
+        'primary': '#286BFF',
+        'on-primary': '#FFFFFF',
+        'electric-blue': '#286BFF',
+        'on-electric-blue': '#FFFFFF',
+        'aurora-purple': '#9255FF',
+        'on-aurora-purple': '#18003B',
+        'cyan': '#43D9FF',
+        'on-cyan': '#001F27',
+        'pink-accent': '#E58CFF',
+        'on-pink-accent': '#330044',
+        'primary-text': '#F5F7FB',
+        'secondary-text': '#A5A9B8',
+        'outline': '#454650',
+        'outline-variant': '#2E3039',
+        'success': '#34D399',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'control': '12px',
+        'card': '16px',
+        'hero': '24px',
+        'hero-lg': '28px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'button-press': '130ms',
+        'hover-lift': '180ms',
+        'panel-enter': '260ms',
+        'modal-open': '240ms',
+        'nav-switch': '200ms',
+        'progress-update': '450ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'hover-lift': '0ms',
+        'panel-enter': '0ms',
+        'modal-open': '0ms',
+        'nav-switch': '0ms',
+        'progress-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'ease-out',
+        'hover-lift': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'modal-open': 'cubic-bezier(0.2, 0, 0, 1)',
+        'nav-switch': 'ease-in-out',
+        'progress-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-void text-primary-text font-body antialiased selection:bg-electric-blue/30 selection:text-primary-text">
+  <div class="relative min-h-[884px] w-full max-w-[430px] mx-auto bg-void overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Atmospheric Aurora Glows (Blue-Purple-Cyan around Focus Timer) -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-20 -left-16 w-72 h-72 rounded-pill bg-electric-blue/20 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-28 -right-16 w-80 h-80 rounded-pill bg-aurora-purple/20 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-[420px] left-1/2 -translate-x-1/2 w-64 h-64 rounded-pill bg-cyan/15 blur-3xl"></div>
+
+    <!-- Main Mobile Content -->
+    <main class="relative z-10 px-lg pt-2xl pb-[112px] flex flex-col gap-xl">
+      <!-- Top Utility Header (Shell Parity) -->
+      <header class="flex items-start justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <h1 data-component-id="typography-headline-mobile" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-primary-text text-balance">Focus</h1>
+          <p id="focus-today-summary" data-design-text-token="body-md" class="font-body text-body-md text-secondary-text tabular-nums">42m focused today · Calm pace</p>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <button id="open-timer-settings-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Customize timer durations" class="relative inline-flex items-center justify-center w-[44px] h-[44px] rounded-pill bg-white/[0.07] backdrop-blur-xl text-primary-text border border-white/[0.14] hover:bg-white/[0.12] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan transition-transform duration-button-press ease-button-press">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open notifications (2 unread)" class="relative inline-flex items-center justify-center w-[44px] h-[44px] rounded-pill bg-white/[0.07] backdrop-blur-xl text-primary-text border border-white/[0.14] hover:bg-white/[0.12] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan transition-transform duration-button-press ease-button-press">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" aria-hidden="true" class="absolute top-2 right-2 inline-block w-2 h-2 rounded-pill bg-cyan shadow-[0_0_8px_rgba(67,217,255,0.7)]"></span>
+          </button>
+
+          <button type="button" aria-label="Open Maya&#39;s profile and settings" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-pill border border-white/[0.18] overflow-hidden hover:border-cyan/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan transition-colors duration-button-press">
+            <img src="images/image_1.png" alt="Maya" class="w-full h-full object-cover">
+          </button>
+        </div>
+      </header>
+
+      <!-- Session Presets -->
+      <div class="grid grid-cols-3 gap-sm" role="group" aria-label="Session presets">
+        <button type="button" data-mode="focus" class="mode-pill min-h-[44px] px-sm py-xs rounded-pill bg-electric-blue/[0.18] border border-electric-blue/45 text-primary-text font-label text-label-md tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">Focus</button>
+        <button type="button" data-mode="short" class="mode-pill min-h-[44px] px-sm py-xs rounded-pill bg-white/[0.05] border border-white/[0.12] text-secondary-text hover:text-primary-text font-label text-label-md tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">Short break</button>
+        <button type="button" data-mode="long" class="mode-pill min-h-[44px] px-sm py-xs rounded-pill bg-white/[0.05] border border-white/[0.12] text-secondary-text hover:text-primary-text font-label text-label-md tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">Long break</button>
+      </div>
+
+      <!-- Central Timer Hero Card (Elevated Glass) -->
+      <section aria-label="Focus timer">
+        <article id="timer-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-hero bg-white/[0.11] backdrop-blur-2xl border border-white/[0.16] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_20px_40px_rgba(0,0,0,0.35)] p-2xl flex flex-col items-center gap-xl">
+          <span id="session-status-badge" class="inline-flex items-center gap-xs px-md py-xs rounded-pill bg-electric-blue/[0.16] border border-electric-blue/35 text-primary-text font-label text-label-sm">
+            <span class="w-2 h-2 rounded-pill bg-cyan" aria-hidden="true"></span>
+            <span id="session-status-text">Ready to focus</span>
+          </span>
+
+          <!-- Large Central Progress Ring -->
+          <div class="relative flex items-center justify-center w-[216px] h-[216px]">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 216 216" aria-hidden="true">
+              <defs>
+                <linearGradient id="pomodoroRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#286BFF"></stop>
+                  <stop offset="55%" stop-color="#43D9FF"></stop>
+                  <stop offset="100%" stop-color="#9255FF"></stop>
+                </linearGradient>
+              </defs>
+              <circle cx="108" cy="108" r="94" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="10"></circle>
+              <circle id="pomodoro-ring" cx="108" cy="108" r="94" fill="none" stroke="url(#pomodoroRingGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="590.62" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center gap-xs">
+              <span id="pomodoro-display" class="font-headline text-headline-lg scale-125 text-primary-text tabular-nums">25:00</span>
+              <span id="pomodoro-mode-label" data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">
+                Focus block
+              </span>
+            </div>
+          </div>
+
+          <!-- Primary & Secondary Timer Controls -->
+          <div class="w-full flex flex-col gap-sm">
+            <button id="pomodoro-primary-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-xs min-h-[44px] px-xl py-md rounded-control bg-electric-blue text-on-electric-blue shadow-[0_8px_24px_rgba(40,107,255,0.28)] border border-white/20 hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan transition-transform duration-button-press ease-button-press">
+              <span id="pomodoro-primary-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+              <span id="pomodoro-primary-label" data-design-text-token="label-lg" class="font-label text-label-lg">Start focus</span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-sm">
+              <button id="pomodoro-end-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-control bg-white/[0.06] border border-white/[0.14] text-primary-text hover:bg-white/[0.10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">End session</span>
+              </button>
+              <button id="pomodoro-reset-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-control bg-white/[0.06] border border-white/[0.14] text-secondary-text hover:text-primary-text hover:bg-white/[0.10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Reset</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Completion State Card (Hidden until session ends) -->
+      <article id="completion-card" hidden class="rounded-hero bg-electric-blue/[0.14] backdrop-blur-2xl border border-electric-blue/40 p-xl flex flex-col gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-pill bg-success/20 border border-success/40 text-success">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          </span>
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Session complete</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">Nice steady work on Organic Chemistry.</p>
+          </div>
+        </div>
+        <button id="start-break-btn" type="button" class="w-full inline-flex items-center justify-center min-h-[44px] px-xl py-sm rounded-control bg-electric-blue text-on-electric-blue border border-white/20 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Start 5m short break</span>
+        </button>
+      </article>
+
+      <!-- Current Task Card -->
+      <section aria-labelledby="current-task-heading" class="flex flex-col gap-sm">
+        <h2 id="current-task-heading" data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile text-primary-text">
+          Current task
+        </h2>
+        <div class="rounded-card bg-white/[0.08] backdrop-blur-xl border border-white/[0.14] p-lg flex items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan">Organic Chemistry · Ch. 4</span>
+            <p id="active-task-name" data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Finish Ch. 4 chirality worksheet</p>
+          </div>
+          <button id="cycle-task-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-md py-sm rounded-control bg-white/[0.06] border border-white/[0.14] text-primary-text hover:bg-white/[0.10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Switch</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Ambient Sound Control -->
+      <section aria-labelledby="ambient-sound-heading" class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-md">
+          <h2 id="ambient-sound-heading" data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile text-primary-text">
+            Ambient sound
+          </h2>
+          <span id="ambient-status" data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Off</span>
+        </div>
+
+        <div class="rounded-card bg-white/[0.08] backdrop-blur-xl border border-white/[0.14] p-lg flex flex-col gap-md">
+          <div class="grid grid-cols-3 gap-sm">
+            <button type="button" data-sound="Rain on glass" class="sound-btn min-h-[44px] px-sm py-xs rounded-control bg-white/[0.05] border border-white/[0.12] text-secondary-text hover:text-primary-text font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">Rain</button>
+            <button type="button" data-sound="Soft lo-fi" class="sound-btn min-h-[44px] px-sm py-xs rounded-control bg-white/[0.05] border border-white/[0.12] text-secondary-text hover:text-primary-text font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">Lo-fi</button>
+            <button type="button" data-sound="Brown noise" class="sound-btn min-h-[44px] px-sm py-xs rounded-control bg-white/[0.05] border border-white/[0.12] text-secondary-text hover:text-primary-text font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">Brown noise</button>
+          </div>
+
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-[20px] text-secondary-text" aria-hidden="true">volume_up</span>
+            <label for="ambient-volume" class="sr-only">Ambient sound volume</label>
+            <input id="ambient-volume" type="range" min="0" max="100" value="45" class="flex-1 accent-electric-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan rounded-pill">
+            <span id="volume-val" data-design-text-token="label-md" class="font-label text-label-md text-secondary-text tabular-nums w-[36px] text-right">45%</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Confirm Discard Running Session Modal -->
+    <div id="confirm-discard-modal" hidden role="dialog" aria-modal="true" aria-labelledby="discard-title" class="fixed inset-0 z-40 flex items-center justify-center bg-void/75 backdrop-blur-sm p-lg">
+      <div class="w-full max-w-[360px] rounded-hero bg-surface-elevated/95 backdrop-blur-2xl border border-white/[0.18] p-xl flex flex-col gap-md shadow-[0_24px_48px_rgba(0,0,0,0.65)]">
+        <h2 id="discard-title" data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile text-primary-text">End running session?</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">
+          Your current focus block is still running. You can keep going or end it now.
+        </p>
+        <div class="grid grid-cols-2 gap-sm pt-xs">
+          <button id="cancel-discard-btn" type="button" class="min-h-[44px] px-lg py-sm rounded-control bg-white/[0.07] border border-white/[0.14] text-primary-text font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">Keep going</button>
+          <button id="confirm-discard-btn" type="button" class="min-h-[44px] px-lg py-sm rounded-control bg-error/20 border border-error/45 text-primary-text font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">End session</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Durations Settings Modal -->
+    <div id="settings-modal" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title" class="fixed inset-0 z-40 flex items-end justify-center bg-void/75 backdrop-blur-sm p-lg">
+      <form id="settings-form" class="w-full max-w-[398px] rounded-hero bg-surface-elevated/95 backdrop-blur-2xl border border-white/[0.18] p-xl flex flex-col gap-md shadow-[0_24px_48px_rgba(0,0,0,0.65)]">
+        <div class="flex items-center justify-between gap-md">
+          <h2 id="settings-title" data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile text-primary-text">Timer durations</h2>
+          <button id="close-settings-btn" type="button" aria-label="Close timer settings" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-pill bg-white/[0.07] border border-white/[0.14] text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-sm">
+          <div class="flex flex-col gap-xs">
+            <label for="custom-focus-min" data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Focus (m)</label>
+            <input id="custom-focus-min" type="number" min="5" max="90" value="25" class="w-full min-h-[44px] px-md py-sm rounded-control bg-white/[0.06] border border-white/[0.14] text-primary-text tabular-nums font-body text-body-md focus:outline-none focus:border-cyan focus-visible:ring-2 focus-visible:ring-cyan">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="custom-short-min" data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Short (m)</label>
+            <input id="custom-short-min" type="number" min="1" max="30" value="5" class="w-full min-h-[44px] px-md py-sm rounded-control bg-white/[0.06] border border-white/[0.14] text-primary-text tabular-nums font-body text-body-md focus:outline-none focus:border-cyan focus-visible:ring-2 focus-visible:ring-cyan">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="custom-long-min" data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Long (m)</label>
+            <input id="custom-long-min" type="number" min="5" max="60" value="15" class="w-full min-h-[44px] px-md py-sm rounded-control bg-white/[0.06] border border-white/[0.14] text-primary-text tabular-nums font-body text-body-md focus:outline-none focus:border-cyan focus-visible:ring-2 focus-visible:ring-cyan">
+          </div>
+        </div>
+
+        <button type="submit" class="w-full inline-flex items-center justify-center min-h-[44px] px-xl py-md rounded-control bg-electric-blue text-on-electric-blue border border-white/20 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Save changes</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Floating Translucent Bottom Navigation Bar (Shell Parity) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-lg left-1/2 -translate-x-1/2 z-30 w-[calc(100%-32px)] max-w-[398px] rounded-pill bg-surface-elevated/80 backdrop-blur-2xl border border-white/[0.16] shadow-[0_16px_40px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.14)] px-sm py-xs">
+      <ul class="grid grid-cols-5 items-center gap-xs">
+        <li>
+          <a href="#home" class="flex flex-col items-center justify-center min-h-[44px] py-xs rounded-pill text-secondary-text hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#learn" class="flex flex-col items-center justify-center min-h-[44px] py-xs rounded-pill text-secondary-text hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Learn</span>
+          </a>
+        </li>
+        <li>
+          <a href="#ai" class="flex flex-col items-center justify-center min-h-[44px] py-xs rounded-pill text-secondary-text hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <span class="material-symbols-outlined text-[20px] text-aurora-purple" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AI</span>
+          </a>
+        </li>
+        <li>
+          <a href="#focus" aria-current="page" class="flex flex-col items-center justify-center min-h-[44px] py-xs rounded-pill bg-electric-blue/[0.18] border border-electric-blue/40 text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timer</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Focus</span>
+          </a>
+        </li>
+        <li>
+          <a href="#rooms" class="flex flex-col items-center justify-center min-h-[44px] py-xs rounded-pill text-secondary-text hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Rooms</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const durations = { focus: 25, short: 5, long: 15 };
+      const modeNames = { focus: 'Focus block', short: 'Short break', long: 'Long break' };
+      const circumference = 590.62;
+
+      let activeMode = 'focus';
+      let totalSeconds = durations.focus * 60;
+      let remainingSeconds = totalSeconds;
+      let intervalId = null;
+
+      const display = document.getElementById('pomodoro-display');
+      const ring = document.getElementById('pomodoro-ring');
+      const modeLabel = document.getElementById('pomodoro-mode-label');
+      const statusText = document.getElementById('session-status-text');
+      const primaryBtn = document.getElementById('pomodoro-primary-btn');
+      const primaryIcon = document.getElementById('pomodoro-primary-icon');
+      const primaryLabel = document.getElementById('pomodoro-primary-label');
+      const endBtn = document.getElementById('pomodoro-end-btn');
+      const resetBtn = document.getElementById('pomodoro-reset-btn');
+      const completionCard = document.getElementById('completion-card');
+      const startBreakBtn = document.getElementById('start-break-btn');
+      const modePills = document.querySelectorAll('.mode-pill');
+
+      const confirmModal = document.getElementById('confirm-discard-modal');
+      const cancelDiscardBtn = document.getElementById('cancel-discard-btn');
+      const confirmDiscardBtn = document.getElementById('confirm-discard-btn');
+
+      function render() {
+        const mins = Math.floor(remainingSeconds / 60);
+        const secs = remainingSeconds % 60;
+        display.textContent = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+        const ratio = totalSeconds > 0 ? remainingSeconds / totalSeconds : 0;
+        ring.style.strokeDashoffset = String(circumference * (1 - ratio));
+      }
+
+      function pauseTimer() {
+        if (intervalId) {
+          clearInterval(intervalId);
+          intervalId = null;
+        }
+        primaryIcon.textContent = 'play_arrow';
+        primaryLabel.textContent = remainingSeconds < totalSeconds ? 'Resume focus' : 'Start focus';
+        statusText.textContent = remainingSeconds < totalSeconds ? 'Paused' : 'Ready to focus';
+      }
+
+      function switchMode(mode) {
+        pauseTimer();
+        activeMode = mode;
+        totalSeconds = durations[mode] * 60;
+        remainingSeconds = totalSeconds;
+        modeLabel.textContent = modeNames[mode];
+        primaryLabel.textContent = mode === 'focus' ? 'Start focus' : 'Start break';
+        completionCard.hidden = true;
+        modePills.forEach(function (pill) {
+          const isMatch = pill.getAttribute('data-mode') === mode;
+          pill.classList.toggle('bg-electric-blue/[0.18]', isMatch);
+          pill.classList.toggle('border-electric-blue/45', isMatch);
+          pill.classList.toggle('text-primary-text', isMatch);
+          pill.classList.toggle('bg-white/[0.05]', !isMatch);
+          pill.classList.toggle('border-white/[0.12]', !isMatch);
+          pill.classList.toggle('text-secondary-text', !isMatch);
+        });
+        render();
+      }
+
+      primaryBtn.addEventListener('click', function () {
+        if (intervalId) {
+          pauseTimer();
+          return;
+        }
+        completionCard.hidden = true;
+        primaryIcon.textContent = 'pause';
+        primaryLabel.textContent = 'Pause';
+        statusText.textContent = activeMode === 'focus' ? 'Focusing' : 'On break';
+        intervalId = setInterval(function () {
+          if (remainingSeconds > 0) {
+            remainingSeconds -= 1;
+            render();
+          } else {
+            pauseTimer();
+            completionCard.hidden = false;
+            statusText.textContent = 'Completed';
+          }
+        }, 1000);
+      });
+
+      endBtn.addEventListener('click', function () {
+        if (intervalId || remainingSeconds < totalSeconds) {
+          confirmModal.hidden = false;
+        } else {
+          completionCard.hidden = false;
+        }
+      });
+
+      resetBtn.addEventListener('click', function () {
+        if (intervalId) {
+          confirmModal.hidden = false;
+        } else {
+          switchMode(activeMode);
+        }
+      });
+
+      cancelDiscardBtn.addEventListener('click', function () {
+        confirmModal.hidden = true;
+      });
+      confirmDiscardBtn.addEventListener('click', function () {
+        confirmModal.hidden = true;
+        pauseTimer();
+        completionCard.hidden = false;
+        statusText.textContent = 'Session ended';
+      });
+
+      startBreakBtn.addEventListener('click', function () {
+        switchMode('short');
+      });
+
+      modePills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          switchMode(pill.getAttribute('data-mode'));
+        });
+      });
+
+      const settingsModal = document.getElementById('settings-modal');
+      const openSettingsBtn = document.getElementById('open-timer-settings-btn');
+      const closeSettingsBtn = document.getElementById('close-settings-btn');
+      const settingsForm = document.getElementById('settings-form');
+
+      openSettingsBtn.addEventListener('click', function () { settingsModal.hidden = false; });
+      closeSettingsBtn.addEventListener('click', function () { settingsModal.hidden = true; });
+      settingsForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        durations.focus = Number(document.getElementById('custom-focus-min').value) || 25;
+        durations.short = Number(document.getElementById('custom-short-min').value) || 5;
+        durations.long = Number(document.getElementById('custom-long-min').value) || 15;
+        settingsModal.hidden = true;
+        switchMode(activeMode);
+      });
+
+      const tasks = [
+        'Finish Ch. 4 chirality worksheet',
+        'Review eigenvalues lecture notes',
+        'Read Computational Neuroscience Ch. 2'
+      ];
+      let taskIdx = 0;
+      document.getElementById('cycle-task-btn').addEventListener('click', function () {
+        taskIdx = (taskIdx + 1) % tasks.length;
+        document.getElementById('active-task-name').textContent = tasks[taskIdx];
+      });
+
+      const soundBtns = document.querySelectorAll('.sound-btn');
+      const ambientStatus = document.getElementById('ambient-status');
+      let activeSound = null;
+      soundBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const sound = btn.getAttribute('data-sound');
+          activeSound = activeSound === sound ? null : sound;
+          ambientStatus.textContent = activeSound || 'Off';
+          soundBtns.forEach(function (other) {
+            const on = other.getAttribute('data-sound') === activeSound;
+            other.classList.toggle('bg-electric-blue/[0.18]', on);
+            other.classList.toggle('border-electric-blue/45', on);
+            other.classList.toggle('text-primary-text', on);
+            other.classList.toggle('bg-white/[0.05]', !on);
+            other.classList.toggle('border-white/[0.12]', !on);
+            other.classList.toggle('text-secondary-text', !on);
+          });
+        });
+      });
+
+      const volumeSlider = document.getElementById('ambient-volume');
+      const volumeVal = document.getElementById('volume-val');
+      volumeSlider.addEventListener('input', function () {
+        volumeVal.textContent = volumeSlider.value + '%';
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Study Assistant — Learn Imbe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'void': '#08090D',
+        'on-void': '#F5F7FB',
+        'surface': '#10121A',
+        'on-surface': '#F5F7FB',
+        'surface-elevated': '#191B23',
+        'on-surface-elevated': '#F5F7FB',
+        'surface-container': '#2E3039',
+        'on-surface-container': '#F5F7FB',
+        'primary': '#286BFF',
+        'on-primary': '#FFFFFF',
+        'electric-blue': '#286BFF',
+        'on-electric-blue': '#FFFFFF',
+        'aurora-purple': '#9255FF',
+        'on-aurora-purple': '#18003B',
+        'cyan': '#43D9FF',
+        'on-cyan': '#001F27',
+        'pink-accent': '#E58CFF',
+        'on-pink-accent': '#330044',
+        'primary-text': '#F5F7FB',
+        'secondary-text': '#A5A9B8',
+        'outline': '#454650',
+        'outline-variant': '#2E3039',
+        'success': '#34D399',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'control': '12px',
+        'card': '16px',
+        'hero': '24px',
+        'hero-lg': '28px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'button-press': '130ms',
+        'hover-lift': '180ms',
+        'panel-enter': '260ms',
+        'modal-open': '240ms',
+        'nav-switch': '200ms',
+        'progress-update': '450ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'hover-lift': '0ms',
+        'panel-enter': '0ms',
+        'modal-open': '0ms',
+        'nav-switch': '0ms',
+        'progress-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'ease-out',
+        'hover-lift': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'modal-open': 'cubic-bezier(0.2, 0, 0, 1)',
+        'nav-switch': 'ease-in-out',
+        'progress-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-void text-primary-text font-body antialiased selection:bg-electric-blue/30 selection:text-primary-text">
+  <div class="relative min-h-[884px] w-full max-w-[430px] mx-auto bg-void overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Atmospheric Aurora Glows (Blue-Purple-Cyan around AI Assistant) -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-20 -left-16 w-72 h-72 rounded-pill bg-electric-blue/20 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-24 -right-16 w-80 h-80 rounded-pill bg-aurora-purple/25 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-[480px] -left-24 w-64 h-64 rounded-pill bg-cyan/10 blur-3xl"></div>
+
+    <!-- Main Mobile Content -->
+    <main class="relative z-10 px-lg pt-2xl pb-[184px] flex flex-col gap-xl">
+      <!-- Top Utility Header (Shell Parity) -->
+      <header class="flex items-start justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <h1 data-component-id="typography-headline-mobile" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-primary-text text-balance">AI assistant</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">Organic Chemistry · Ch. 4 context</p>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <button id="new-chat-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Start new conversation" class="relative inline-flex items-center justify-center w-[44px] h-[44px] rounded-pill bg-white/[0.07] backdrop-blur-xl text-primary-text border border-white/[0.14] hover:bg-white/[0.12] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan transition-transform duration-button-press ease-button-press">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_square</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open notifications (2 unread)" class="relative inline-flex items-center justify-center w-[44px] h-[44px] rounded-pill bg-white/[0.07] backdrop-blur-xl text-primary-text border border-white/[0.14] hover:bg-white/[0.12] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan transition-transform duration-button-press ease-button-press">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" aria-hidden="true" class="absolute top-2 right-2 inline-block w-2 h-2 rounded-pill bg-cyan shadow-[0_0_8px_rgba(67,217,255,0.7)]"></span>
+          </button>
+
+          <button type="button" aria-label="Open Maya&#39;s profile and settings" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-pill border border-white/[0.18] overflow-hidden hover:border-cyan/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan transition-colors duration-button-press">
+            <img src="images/image_1.png" alt="Maya" class="w-full h-full object-cover">
+          </button>
+        </div>
+      </header>
+
+      <!-- AI Assistance Disclaimer -->
+      <div class="rounded-card bg-white/[0.05] backdrop-blur-md border border-white/[0.10] px-lg py-md flex items-center gap-sm">
+        <span class="material-symbols-outlined text-[18px] text-aurora-purple shrink-0" aria-hidden="true">auto_awesome</span>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">
+          AI study aid—verify key formulas and facts against your course materials.
+        </p>
+      </div>
+
+      <!-- Suggested Actions -->
+      <section aria-label="Suggested study actions" class="flex flex-col gap-sm">
+        <div class="flex items-center gap-sm overflow-x-auto no-scrollbar pb-xs">
+          <button type="button" data-prompt="Explain R/S stereochemistry assignment simply" class="suggest-btn min-h-[36px] px-lg py-xs rounded-pill bg-white/[0.07] border border-white/[0.14] text-primary-text hover:bg-white/[0.12] font-label text-label-md whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">Explain a topic</button>
+          <button type="button" data-prompt="Summarize my Ch. 4 chirality lecture notes" class="suggest-btn min-h-[36px] px-lg py-xs rounded-pill bg-white/[0.07] border border-white/[0.14] text-primary-text hover:bg-white/[0.12] font-label text-label-md whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">Summarize notes</button>
+          <button type="button" data-prompt="Make 3 flashcards for Cahn-Ingold-Prelog priority rules" class="suggest-btn min-h-[36px] px-lg py-xs rounded-pill bg-white/[0.07] border border-white/[0.14] text-primary-text hover:bg-white/[0.12] font-label text-label-md whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">Make flashcards</button>
+          <button type="button" data-prompt="Generate a 3-question practice quiz on chiral centers" class="suggest-btn min-h-[36px] px-lg py-xs rounded-pill bg-white/[0.07] border border-white/[0.14] text-primary-text hover:bg-white/[0.12] font-label text-label-md whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">Generate a practice quiz</button>
+        </div>
+      </section>
+
+      <!-- Conversation Thread -->
+      <section id="chat-thread" aria-label="Study conversation" class="flex flex-col gap-lg">
+        <!-- Student Prompt Bubble -->
+        <div class="self-end max-w-[85%] rounded-card bg-electric-blue/[0.18] backdrop-blur-xl border border-electric-blue/40 px-lg py-md">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-primary-text">
+            Can you explain how to assign R/S configurations with a quick example?
+          </p>
+        </div>
+
+        <!-- AI Answer Card (Elevated Glass) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-hero bg-white/[0.10] backdrop-blur-2xl border border-white/[0.16] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_20px_40px_rgba(0,0,0,0.35)] p-xl flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-md">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-aurora-purple/20 border border-aurora-purple/40 text-primary-text font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px] text-aurora-purple" aria-hidden="true">auto_awesome</span>
+              <span>Answer</span>
+            </span>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-white/[0.06] border border-white/[0.12] text-secondary-text font-label text-label-sm">
+              <span>Organic Chemistry I · Ch. 4</span>
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary-text">
+              Assigning R/S with Cahn–Ingold–Prelog Rules
+            </h2>
+            <ol class="flex flex-col gap-xs font-body text-body-md text-secondary-text list-decimal pl-lg">
+              <li>Rank the four attached groups from 1 (highest atomic number) to 4 (lowest).</li>
+              <li>Orient the lowest-priority group (4) pointing away from you.</li>
+              <li>Trace 1 → 2 → 3: clockwise is <strong class="text-primary-text font-medium">R</strong>, counterclockwise is <strong class="text-primary-text font-medium">S</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="rounded-control bg-white/[0.05] border border-white/[0.10] p-md flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-cyan">Example · 2-bromobutane</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">
+              Priority: –Br (1) &gt; –CH₂CH₃ (2) &gt; –CH₃ (3) &gt; –H (4). With –H in back, 1 → 2 → 3 runs clockwise, giving (R)-2-bromobutane.
+            </p>
+          </div>
+
+          <!-- Copy, Save & Report Controls -->
+          <footer class="flex items-center justify-between gap-sm pt-xs border-t border-white/[0.10]">
+            <div class="flex items-center gap-sm">
+              <button type="button" class="copy-answer-btn inline-flex items-center justify-center gap-xs min-h-[36px] px-md py-xs rounded-control bg-white/[0.06] border border-white/[0.12] text-primary-text hover:bg-white/[0.10] font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                <span>Copy</span>
+              </button>
+              <button type="button" class="save-answer-btn inline-flex items-center justify-center gap-xs min-h-[36px] px-md py-xs rounded-control bg-white/[0.06] border border-white/[0.12] text-primary-text hover:bg-white/[0.10] font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">bookmark_add</span>
+                <span>Save</span>
+              </button>
+            </div>
+
+            <button type="button" class="report-answer-btn inline-flex items-center justify-center gap-xs min-h-[36px] px-md py-xs rounded-control text-secondary-text hover:text-primary-text font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">flag</span>
+              <span>Report</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Loading Indicator (Hidden until prompt sent) -->
+      <div id="ai-loading" hidden class="self-start rounded-card bg-white/[0.07] backdrop-blur-xl border border-white/[0.14] px-lg py-md flex items-center gap-sm">
+        <span class="material-symbols-outlined text-[18px] text-aurora-purple" aria-hidden="true">hourglass_top</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">Drafting study response...</span>
+      </div>
+
+      <!-- Empty State (Shown when user taps New chat) -->
+      <div id="ai-empty-state" hidden class="rounded-hero bg-white/[0.07] backdrop-blur-xl border border-white/[0.14] p-2xl flex flex-col items-center text-center gap-md">
+        <span class="inline-flex items-center justify-center w-[48px] h-[48px] rounded-pill bg-aurora-purple/20 border border-aurora-purple/40 text-aurora-purple">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">auto_awesome</span>
+        </span>
+        <div class="flex flex-col gap-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Start a new study thread</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">
+            Pick a suggested action above or ask a question from your current course.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Fixed Prompt Composer (Above Floating Bottom Nav) -->
+    <div class="fixed bottom-[84px] left-1/2 -translate-x-1/2 z-30 w-[calc(100%-32px)] max-w-[398px]">
+      <form id="ai-composer-form" class="rounded-card bg-surface-elevated/90 backdrop-blur-2xl border border-white/[0.16] shadow-[0_12px_32px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.14)] p-xs flex items-center gap-xs">
+        <button id="attach-btn" type="button" aria-label="Attach lecture notes or image" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-secondary-text hover:text-primary-text hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">attach_file</span>
+        </button>
+
+        <label for="ai-prompt-input" class="sr-only">Ask AI study assistant</label>
+        <input id="ai-prompt-input" type="text" placeholder="Ask a question or paste notes..." class="flex-1 min-w-0 min-h-[44px] px-sm py-sm bg-transparent border-0 text-primary-text placeholder:text-secondary-text font-body text-body-md focus:outline-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-cyan rounded-control">
+
+        <button type="submit" aria-label="Send prompt" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-control bg-electric-blue text-on-electric-blue border border-white/20 hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan transition-transform duration-button-press shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Floating Translucent Bottom Navigation Bar (Shell Parity) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-lg left-1/2 -translate-x-1/2 z-30 w-[calc(100%-32px)] max-w-[398px] rounded-pill bg-surface-elevated/80 backdrop-blur-2xl border border-white/[0.16] shadow-[0_16px_40px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.14)] px-sm py-xs">
+      <ul class="grid grid-cols-5 items-center gap-xs">
+        <li>
+          <a href="#home" class="flex flex-col items-center justify-center min-h-[44px] py-xs rounded-pill text-secondary-text hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#learn" class="flex flex-col items-center justify-center min-h-[44px] py-xs rounded-pill text-secondary-text hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Learn</span>
+          </a>
+        </li>
+        <li>
+          <a href="#ai" aria-current="page" class="flex flex-col items-center justify-center min-h-[44px] py-xs rounded-pill bg-electric-blue/[0.18] border border-electric-blue/40 text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <span class="material-symbols-outlined text-[20px] text-aurora-purple" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AI</span>
+          </a>
+        </li>
+        <li>
+          <a href="#focus" class="flex flex-col items-center justify-center min-h-[44px] py-xs rounded-pill text-secondary-text hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timer</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Focus</span>
+          </a>
+        </li>
+        <li>
+          <a href="#rooms" class="flex flex-col items-center justify-center min-h-[44px] py-xs rounded-pill text-secondary-text hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Rooms</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const chatThread = document.getElementById('chat-thread');
+      const emptyState = document.getElementById('ai-empty-state');
+      const loadingEl = document.getElementById('ai-loading');
+      const newChatBtn = document.getElementById('new-chat-btn');
+      const composerForm = document.getElementById('ai-composer-form');
+      const promptInput = document.getElementById('ai-prompt-input');
+
+      function bindCardActions(scope) {
+        scope.querySelectorAll('.copy-answer-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const label = btn.querySelector('span:last-child');
+            label.textContent = 'Copied';
+            setTimeout(function () { label.textContent = 'Copy'; }, 1800);
+          });
+        });
+        scope.querySelectorAll('.save-answer-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const label = btn.querySelector('span:last-child');
+            label.textContent = 'Saved';
+          });
+        });
+        scope.querySelectorAll('.report-answer-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const label = btn.querySelector('span:last-child');
+            label.textContent = 'Reported';
+          });
+        });
+      }
+
+      function sendPrompt(text) {
+        if (!text) return;
+        emptyState.hidden = true;
+        chatThread.hidden = false;
+
+        const userBubble = document.createElement('div');
+        userBubble.className = 'self-end max-w-[85%] rounded-card bg-electric-blue/[0.18] backdrop-blur-xl border border-electric-blue/40 px-lg py-md';
+        const userP = document.createElement('p');
+        userP.className = 'font-body text-body-md text-primary-text';
+        userP.textContent = text;
+        userBubble.appendChild(userP);
+        chatThread.appendChild(userBubble);
+
+        loadingEl.hidden = false;
+        setTimeout(function () {
+          loadingEl.hidden = true;
+          const answerCard = document.createElement('article');
+          answerCard.className = 'rounded-hero bg-white/[0.10] backdrop-blur-2xl border border-white/[0.16] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_20px_40px_rgba(0,0,0,0.35)] p-xl flex flex-col gap-md';
+          answerCard.innerHTML =
+            '<div class="flex items-center justify-between gap-md">' +
+              '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-aurora-purple/20 border border-aurora-purple/40 text-primary-text font-label text-label-sm">Answer</span>' +
+              '<span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-white/[0.06] border border-white/[0.12] text-secondary-text font-label text-label-sm">Study summary</span>' +
+            '</div>' +
+            '<p class="font-body text-body-md text-secondary-text">Here is a concise breakdown for your Organic Chemistry Ch. 4 review. Check each stereocenter for four distinct substituents before assigning R or S priority.</p>' +
+            '<footer class="flex items-center justify-between gap-sm pt-xs border-t border-white/[0.10]">' +
+              '<div class="flex items-center gap-sm">' +
+                '<button type="button" class="copy-answer-btn inline-flex items-center justify-center gap-xs min-h-[36px] px-md py-xs rounded-control bg-white/[0.06] border border-white/[0.12] text-primary-text font-label text-label-md"><span>Copy</span></button>' +
+                '<button type="button" class="save-answer-btn inline-flex items-center justify-center gap-xs min-h-[36px] px-md py-xs rounded-control bg-white/[0.06] border border-white/[0.12] text-primary-text font-label text-label-md"><span>Save</span></button>' +
+              '</div>' +
+              '<button type="button" class="report-answer-btn inline-flex items-center justify-center gap-xs min-h-[36px] px-md py-xs rounded-control text-secondary-text font-label text-label-md"><span>Report</span></button>' +
+            '</footer>';
+          chatThread.appendChild(answerCard);
+          bindCardActions(answerCard);
+        }, 450);
+      }
+
+      document.querySelectorAll('.suggest-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          sendPrompt(btn.getAttribute('data-prompt'));
+        });
+      });
+
+      composerForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const val = promptInput.value.trim();
+        if (!val) return;
+        promptInput.value = '';
+        sendPrompt(val);
+      });
+
+      newChatBtn.addEventListener('click', function () {
+        chatThread.innerHTML = '';
+        chatThread.hidden = true;
+        emptyState.hidden = false;
+      });
+
+      bindCardActions(document);
+    })();
+  </script>
+
+
+</body></html>

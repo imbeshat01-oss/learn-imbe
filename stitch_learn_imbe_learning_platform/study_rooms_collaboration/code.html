@@ -1,0 +1,681 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Rooms &amp; Collaboration — Learn Imbe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'void': '#08090D',
+        'on-void': '#F5F7FB',
+        'surface': '#10121A',
+        'on-surface': '#F5F7FB',
+        'surface-elevated': '#191B23',
+        'on-surface-elevated': '#F5F7FB',
+        'surface-container': '#2E3039',
+        'on-surface-container': '#F5F7FB',
+        'primary': '#286BFF',
+        'on-primary': '#FFFFFF',
+        'electric-blue': '#286BFF',
+        'on-electric-blue': '#FFFFFF',
+        'aurora-purple': '#9255FF',
+        'on-aurora-purple': '#18003B',
+        'cyan': '#43D9FF',
+        'on-cyan': '#001F27',
+        'pink-accent': '#E58CFF',
+        'on-pink-accent': '#330044',
+        'primary-text': '#F5F7FB',
+        'secondary-text': '#A5A9B8',
+        'outline': '#454650',
+        'outline-variant': '#2E3039',
+        'success': '#34D399',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'control': '12px',
+        'card': '16px',
+        'hero': '24px',
+        'hero-lg': '28px',
+        'pill': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '40px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'button-press': '130ms',
+        'hover-lift': '180ms',
+        'panel-enter': '260ms',
+        'modal-open': '240ms',
+        'nav-switch': '200ms',
+        'progress-update': '450ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'hover-lift': '0ms',
+        'panel-enter': '0ms',
+        'modal-open': '0ms',
+        'nav-switch': '0ms',
+        'progress-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'ease-out',
+        'hover-lift': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'modal-open': 'cubic-bezier(0.2, 0, 0, 1)',
+        'nav-switch': 'ease-in-out',
+        'progress-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-void text-primary-text font-body antialiased selection:bg-electric-blue/30 selection:text-primary-text">
+  <div class="relative min-h-[884px] w-full max-w-[430px] mx-auto bg-void overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Atmospheric Aurora Glows -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-20 -left-16 w-72 h-72 rounded-pill bg-electric-blue/20 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-32 -right-20 w-72 h-72 rounded-pill bg-aurora-purple/20 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-[540px] -left-24 w-64 h-64 rounded-pill bg-cyan/10 blur-3xl"></div>
+
+    <!-- Main Mobile Content -->
+    <main class="relative z-10 px-lg pt-2xl pb-[112px] flex flex-col gap-xl">
+      <!-- Top Utility Header (Shell Parity) -->
+      <header class="flex items-start justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <h1 data-component-id="typography-headline-mobile" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-primary-text text-balance">Study rooms</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text tabular-nums">12 active · 3 friends studying</p>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search study rooms" class="relative inline-flex items-center justify-center w-[44px] h-[44px] rounded-pill bg-white/[0.07] backdrop-blur-xl text-primary-text border border-white/[0.14] hover:bg-white/[0.12] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan transition-transform duration-button-press ease-button-press">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open notifications (2 unread)" class="relative inline-flex items-center justify-center w-[44px] h-[44px] rounded-pill bg-white/[0.07] backdrop-blur-xl text-primary-text border border-white/[0.14] hover:bg-white/[0.12] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan transition-transform duration-button-press ease-button-press">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" aria-hidden="true" class="absolute top-2 right-2 inline-block w-2 h-2 rounded-pill bg-cyan shadow-[0_0_8px_rgba(67,217,255,0.7)]"></span>
+          </button>
+
+          <button type="button" aria-label="Open Maya&#39;s profile and settings" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-pill border border-white/[0.18] overflow-hidden hover:border-cyan/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan transition-colors duration-button-press">
+            <img src="images/image_1.png" alt="Maya" class="w-full h-full object-cover">
+          </button>
+        </div>
+      </header>
+
+      <!-- Discovery View (Default) -->
+      <div id="discovery-view" class="flex flex-col gap-xl">
+        <!-- Create Room Hero Action -->
+        <section aria-label="Create a study room">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-hero bg-white/[0.11] backdrop-blur-2xl border border-white/[0.16] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_20px_40px_rgba(0,0,0,0.35)] p-xl flex flex-col gap-md">
+            <div class="flex items-start justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <h2 data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile text-primary-text">
+                  Study with peers
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text">
+                  Start a quiet Pomodoro or open a subject table with shared notes.
+                </p>
+              </div>
+              <span class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-control bg-aurora-purple/20 border border-aurora-purple/40 text-aurora-purple shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group_add</span>
+              </span>
+            </div>
+
+            <button id="open-create-room-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-xs min-h-[44px] px-xl py-md rounded-control bg-electric-blue text-on-electric-blue shadow-[0_8px_24px_rgba(40,107,255,0.28)] border border-white/20 hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan transition-transform duration-button-press ease-button-press">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Create study room</span>
+            </button>
+          </article>
+        </section>
+
+        <!-- Subject Filter Chips -->
+        <div class="flex items-center gap-sm overflow-x-auto no-scrollbar pb-xs" role="group" aria-label="Filter rooms by subject">
+          <button type="button" data-room-filter="all" class="room-filter-btn min-h-[36px] px-lg py-xs rounded-pill bg-electric-blue/[0.18] border border-electric-blue/45 text-primary-text font-label text-label-md whitespace-nowrap shrink-0">
+            All rooms
+          </button>
+          <button type="button" data-room-filter="stem" class="room-filter-btn min-h-[36px] px-lg py-xs rounded-pill bg-white/[0.05] border border-white/[0.12] text-secondary-text hover:text-primary-text font-label text-label-md whitespace-nowrap shrink-0">
+            STEM
+          </button>
+          <button type="button" data-room-filter="chemistry" class="room-filter-btn min-h-[36px] px-lg py-xs rounded-pill bg-white/[0.05] border border-white/[0.12] text-secondary-text hover:text-primary-text font-label text-label-md whitespace-nowrap shrink-0">
+            Chemistry
+          </button>
+          <button type="button" data-room-filter="cs" class="room-filter-btn min-h-[36px] px-lg py-xs rounded-pill bg-white/[0.05] border border-white/[0.12] text-secondary-text hover:text-primary-text font-label text-label-md whitespace-nowrap shrink-0">
+            Computer Science
+          </button>
+        </div>
+
+        <!-- Room Discovery List -->
+        <section aria-labelledby="active-rooms-heading" class="flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-md">
+            <h2 id="active-rooms-heading" data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile text-primary-text">
+              Active rooms
+            </h2>
+            <span id="rooms-count" data-design-text-token="label-md" class="font-label text-label-md text-secondary-text tabular-nums">3 available</span>
+          </div>
+
+          <div id="room-list" class="flex flex-col gap-md">
+            <!-- Room 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-room-id="quiet-stem" data-subject="stem" class="room-card rounded-card bg-white/[0.08] backdrop-blur-xl border border-white/[0.14] p-lg flex flex-col gap-md">
+              <div class="flex items-start justify-between gap-md">
+                <div class="flex flex-col gap-xs min-w-0">
+                  <div class="flex items-center flex-wrap gap-xs">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-electric-blue/[0.16] border border-electric-blue/35 text-primary-text font-label text-label-sm">
+                      <span class="w-2 h-2 rounded-pill bg-cyan" aria-hidden="true"></span>
+                      <span>STEM</span>
+                    </span>
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-white/[0.06] border border-white/[0.12] text-secondary-text font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">public</span>
+                      <span>Public</span>
+                    </span>
+                  </div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary-text mt-xs">Quiet STEM Pomodoro</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text tabular-nums">
+                    8 / 12 studying · 14:20 left in block
+                  </p>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <div class="flex -space-x-2">
+                    <span class="inline-flex items-center justify-center w-[28px] h-[28px] rounded-pill bg-electric-blue/30 border border-white/25 font-label text-label-sm text-primary-text">L</span>
+                    <span class="inline-flex items-center justify-center w-[28px] h-[28px] rounded-pill bg-aurora-purple/30 border border-white/25 font-label text-label-sm text-primary-text">P</span>
+                    <span class="inline-flex items-center justify-center w-[28px] h-[28px] rounded-pill bg-white/[0.12] border border-white/25 font-label text-label-sm text-primary-text tabular-nums">+6</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Liam, Priya</span>
+                </div>
+
+                <button type="button" data-join-room="quiet-stem" class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-control bg-electric-blue text-on-electric-blue border border-white/20 hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan transition-transform duration-button-press ease-button-press shrink-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Join room</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Room 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-room-id="org-chem" data-subject="chemistry" class="room-card rounded-card bg-white/[0.08] backdrop-blur-xl border border-white/[0.14] p-lg flex flex-col gap-md">
+              <div class="flex items-start justify-between gap-md">
+                <div class="flex flex-col gap-xs min-w-0">
+                  <div class="flex items-center flex-wrap gap-xs">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-white/[0.06] border border-white/[0.12] text-primary-text font-label text-label-sm">
+                      <span>Chemistry</span>
+                    </span>
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-white/[0.06] border border-white/[0.12] text-secondary-text font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">group</span>
+                      <span>Friends only</span>
+                    </span>
+                  </div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary-text mt-xs">Organic Chem Problem Set</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text tabular-nums">
+                    4 / 8 studying · 38:10 left in block
+                  </p>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <div class="flex -space-x-2">
+                    <span class="inline-flex items-center justify-center w-[28px] h-[28px] rounded-pill bg-electric-blue/30 border border-white/25 font-label text-label-sm text-primary-text">S</span>
+                    <span class="inline-flex items-center justify-center w-[28px] h-[28px] rounded-pill bg-aurora-purple/30 border border-white/25 font-label text-label-sm text-primary-text">N</span>
+                    <span class="inline-flex items-center justify-center w-[28px] h-[28px] rounded-pill bg-white/[0.12] border border-white/25 font-label text-label-sm text-primary-text tabular-nums">+2</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Sora, Noah</span>
+                </div>
+
+                <button type="button" data-join-room="org-chem" class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-control bg-white/[0.06] backdrop-blur-md text-primary-text border border-white/[0.14] hover:bg-white/[0.10] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan transition-transform duration-button-press ease-button-press shrink-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Join room</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Room 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-room-id="cs-algo" data-subject="cs" class="room-card rounded-card bg-white/[0.08] backdrop-blur-xl border border-white/[0.14] p-lg flex flex-col gap-md">
+              <div class="flex items-start justify-between gap-md">
+                <div class="flex flex-col gap-xs min-w-0">
+                  <div class="flex items-center flex-wrap gap-xs">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-white/[0.06] border border-white/[0.12] text-primary-text font-label text-label-sm">
+                      <span>Computer Science</span>
+                    </span>
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-pill bg-white/[0.06] border border-white/[0.12] text-secondary-text font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+                      <span>Invite only</span>
+                    </span>
+                  </div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary-text mt-xs">Algorithms &amp; Graphs Prep</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text tabular-nums">
+                    3 / 6 studying · 21:05 left in block
+                  </p>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <div class="flex -space-x-2">
+                    <span class="inline-flex items-center justify-center w-[28px] h-[28px] rounded-pill bg-electric-blue/30 border border-white/25 font-label text-label-sm text-primary-text">A</span>
+                    <span class="inline-flex items-center justify-center w-[28px] h-[28px] rounded-pill bg-aurora-purple/30 border border-white/25 font-label text-label-sm text-primary-text">K</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Amina, Kai</span>
+                </div>
+
+                <button type="button" data-join-room="cs-algo" class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-control bg-white/[0.06] backdrop-blur-md text-primary-text border border-white/[0.14] hover:bg-white/[0.10] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan transition-transform duration-button-press ease-button-press shrink-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Join room</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- Active Room Workspace (Shown when joining or creating a room) -->
+      <section id="active-room-view" hidden aria-label="Active study room" class="flex flex-col gap-lg">
+        <!-- Connection & Shared Timer Card (Active Glass) -->
+        <article class="rounded-hero bg-electric-blue/[0.12] backdrop-blur-2xl border border-electric-blue/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] p-xl flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-md">
+            <span id="connection-pill" class="inline-flex items-center gap-xs px-md py-xs rounded-pill bg-white/[0.08] border border-white/[0.14] font-label text-label-sm text-primary-text">
+              <span class="w-2 h-2 rounded-pill bg-success" aria-hidden="true"></span>
+              <span>Connected</span>
+            </span>
+            <button id="leave-room-btn" type="button" class="inline-flex items-center justify-center min-h-[36px] px-md py-xs rounded-control bg-error/15 border border-error/40 text-primary-text font-label text-label-md hover:bg-error/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+              Leave room
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <h2 id="active-room-title" data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile text-primary-text">Quiet STEM Pomodoro</h2>
+              <p id="active-room-meta" data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Host: Maya · Public</p>
+            </div>
+            <span id="shared-timer" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-cyan tabular-nums shrink-0">14:20</span>
+          </div>
+
+          <!-- Media & Invite Controls -->
+          <div class="flex items-center justify-between gap-sm pt-xs">
+            <div class="flex items-center gap-sm">
+              <button id="mic-toggle-btn" type="button" aria-pressed="false" aria-label="Microphone muted, tap to unmute" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-control bg-white/[0.07] border border-white/[0.14] text-secondary-text hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mic_off</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Muted</span>
+              </button>
+              <button id="cam-toggle-btn" type="button" aria-pressed="false" aria-label="Camera off, tap to turn on" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-control bg-white/[0.07] border border-white/[0.14] text-secondary-text hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam_off</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Cam off</span>
+              </button>
+            </div>
+
+            <button id="copy-invite-btn" type="button" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-control bg-white/[0.07] border border-white/[0.14] text-primary-text hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+              <span id="copy-invite-label" data-design-text-token="label-md" class="font-label text-label-md">Copy invite</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Participants & Moderation -->
+        <article class="rounded-card bg-white/[0.08] backdrop-blur-xl border border-white/[0.14] p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-md">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary-text">Participants</h3>
+            <button id="reset-invite-btn" type="button" class="font-label text-label-md text-cyan hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan rounded-sm">Reset invite link</button>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-md px-md py-sm rounded-control bg-white/[0.04] border border-white/[0.08]">
+              <div class="flex items-center gap-sm">
+                <img src="images/image_1.png" alt="Maya" class="w-[32px] h-[32px] rounded-pill object-cover">
+                <div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-primary-text">Maya (You)</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-cyan">Host · Focused</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-md px-md py-sm rounded-control bg-white/[0.04] border border-white/[0.08]">
+              <div class="flex items-center gap-sm">
+                <span class="inline-flex items-center justify-center w-[32px] h-[32px] rounded-pill bg-electric-blue/30 border border-white/20 font-label text-label-md text-primary-text">L</span>
+                <div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-primary-text">Liam Chen</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text">Muted · Organic Chem</p>
+                </div>
+              </div>
+              <button type="button" aria-label="Moderation options for Liam Chen" class="moderation-btn inline-flex items-center justify-center w-[44px] h-[44px] rounded-pill text-secondary-text hover:text-primary-text hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+              </button>
+            </div>
+          </div>
+
+          <p id="safety-notice" hidden data-design-text-token="label-md" class="font-label text-label-md text-secondary-text rounded-control bg-white/[0.04] border border-white/[0.10] p-md">
+            Safety actions available: Report participant, block user, or remove from room.
+          </p>
+        </article>
+
+        <!-- Shared Chat / Notes Panel -->
+        <article class="rounded-card bg-white/[0.08] backdrop-blur-xl border border-white/[0.14] p-lg flex flex-col gap-md">
+          <div class="flex items-center gap-sm" role="tablist" aria-label="Room collaboration panel">
+            <button type="button" role="tab" aria-selected="true" data-room-tab="chat" class="room-tab-btn min-h-[36px] px-lg py-xs rounded-pill bg-electric-blue/[0.18] border border-electric-blue/45 text-primary-text font-label text-label-md">Chat</button>
+            <button type="button" role="tab" aria-selected="false" data-room-tab="notes" class="room-tab-btn min-h-[36px] px-lg py-xs rounded-pill bg-white/[0.05] border border-white/[0.12] text-secondary-text font-label text-label-md">Shared notes</button>
+          </div>
+
+          <div id="room-chat-panel" class="flex flex-col gap-sm">
+            <div id="chat-messages" class="flex flex-col gap-sm max-h-[160px] overflow-y-auto">
+              <div class="rounded-control bg-white/[0.04] border border-white/[0.08] px-md py-sm">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-cyan">Liam · 2m ago</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-primary-text">Starting the 25m quiet block now—good luck everyone.</p>
+              </div>
+            </div>
+
+            <form id="chat-form" class="flex items-center gap-sm">
+              <label for="chat-input" class="sr-only">Send a message to the study room</label>
+              <input id="chat-input" type="text" placeholder="Share a quick check-in..." class="flex-1 min-h-[44px] px-md py-sm rounded-control bg-white/[0.06] border border-white/[0.14] text-primary-text placeholder:text-secondary-text font-body text-body-md focus:outline-none focus:border-cyan focus-visible:ring-2 focus-visible:ring-cyan">
+              <button type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-control bg-electric-blue text-on-electric-blue border border-white/20 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+              </button>
+            </form>
+          </div>
+
+          <div id="room-notes-panel" hidden class="flex flex-col gap-sm">
+            <label for="shared-notes-area" class="sr-only">Shared room study notes</label>
+            <textarea id="shared-notes-area" rows="4" class="w-full p-md rounded-control bg-white/[0.05] border border-white/[0.12] text-primary-text font-body text-body-md focus:outline-none focus:border-cyan focus-visible:ring-2 focus-visible:ring-cyan">Block goals:
+- Finish Ch. 4 chirality problems 1–8
+- Check SN1 vs SN2 solvent chart at break</textarea>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Create Room Modal -->
+    <div id="create-room-modal" hidden role="dialog" aria-modal="true" aria-labelledby="create-room-title" class="fixed inset-0 z-40 flex items-end justify-center bg-void/75 backdrop-blur-sm p-lg">
+      <form id="create-room-form" class="w-full max-w-[398px] rounded-hero bg-surface-elevated/95 backdrop-blur-2xl border border-white/[0.18] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_24px_48px_rgba(0,0,0,0.65)] p-xl flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-md">
+          <h2 id="create-room-title" data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile text-primary-text">Create study room</h2>
+          <button id="close-create-modal-btn" type="button" aria-label="Close create room dialog" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-pill bg-white/[0.07] border border-white/[0.14] text-primary-text hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="room-name-input" data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Room name</label>
+          <input id="room-name-input" type="text" required placeholder="e.g. Evening Calculus Sprint" class="w-full min-h-[44px] px-md py-sm rounded-control bg-white/[0.06] border border-white/[0.14] text-primary-text placeholder:text-secondary-text font-body text-body-md focus:outline-none focus:border-cyan focus-visible:ring-2 focus-visible:ring-cyan">
+        </div>
+
+        <div class="grid grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="room-subject-select" data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Subject</label>
+            <select id="room-subject-select" class="w-full min-h-[44px] px-md py-sm rounded-control bg-surface-container border border-white/[0.14] text-primary-text font-body text-body-md focus:outline-none focus:border-cyan focus-visible:ring-2 focus-visible:ring-cyan">
+              <option value="STEM">STEM</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Humanities">Humanities</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="room-visibility-select" data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Visibility</label>
+            <select id="room-visibility-select" class="w-full min-h-[44px] px-md py-sm rounded-control bg-surface-container border border-white/[0.14] text-primary-text font-body text-body-md focus:outline-none focus:border-cyan focus-visible:ring-2 focus-visible:ring-cyan">
+              <option value="Public">Public</option>
+              <option value="Friends only">Friends only</option>
+              <option value="Invite only">Invite only</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-md py-xs">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-primary-text">Allow participants to invite</span>
+          <input type="checkbox" checked aria-label="Allow participants to invite others" class="w-[20px] h-[20px] rounded-md bg-white/[0.06] border-white/25 text-electric-blue focus:ring-cyan">
+        </div>
+
+        <button type="submit" class="w-full inline-flex items-center justify-center min-h-[44px] px-xl py-md rounded-control bg-electric-blue text-on-electric-blue border border-white/20 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Create study room</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Floating Translucent Bottom Navigation Bar (Shell Parity) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-lg left-1/2 -translate-x-1/2 z-30 w-[calc(100%-32px)] max-w-[398px] rounded-pill bg-surface-elevated/80 backdrop-blur-2xl border border-white/[0.16] shadow-[0_16px_40px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.14)] px-sm py-xs">
+      <ul class="grid grid-cols-5 items-center gap-xs">
+        <li>
+          <a href="#home" class="flex flex-col items-center justify-center min-h-[44px] py-xs rounded-pill text-secondary-text hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#learn" class="flex flex-col items-center justify-center min-h-[44px] py-xs rounded-pill text-secondary-text hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Learn</span>
+          </a>
+        </li>
+        <li>
+          <a href="#ai" class="flex flex-col items-center justify-center min-h-[44px] py-xs rounded-pill text-secondary-text hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <span class="material-symbols-outlined text-[20px] text-aurora-purple" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AI</span>
+          </a>
+        </li>
+        <li>
+          <a href="#focus" class="flex flex-col items-center justify-center min-h-[44px] py-xs rounded-pill text-secondary-text hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timer</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Focus</span>
+          </a>
+        </li>
+        <li>
+          <a href="#rooms" aria-current="page" class="flex flex-col items-center justify-center min-h-[44px] py-xs rounded-pill bg-electric-blue/[0.18] border border-electric-blue/40 text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Rooms</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const discoveryView = document.getElementById('discovery-view');
+      const activeRoomView = document.getElementById('active-room-view');
+      const activeRoomTitle = document.getElementById('active-room-title');
+      const activeRoomMeta = document.getElementById('active-room-meta');
+      const leaveRoomBtn = document.getElementById('leave-room-btn');
+      const roomFilterBtns = document.querySelectorAll('.room-filter-btn');
+      const roomCards = document.querySelectorAll('.room-card');
+      const roomsCount = document.getElementById('rooms-count');
+
+      const roomsData = {
+        'quiet-stem': { title: 'Quiet STEM Pomodoro', meta: 'Host: Liam · Public' },
+        'org-chem': { title: 'Organic Chem Problem Set', meta: 'Host: Sora · Friends only' },
+        'cs-algo': { title: 'Algorithms & Graphs Prep', meta: 'Host: Amina · Invite only' }
+      };
+
+      roomFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const subject = btn.getAttribute('data-room-filter');
+          roomFilterBtns.forEach(function (other) {
+            other.classList.remove('bg-electric-blue/[0.18]', 'border-electric-blue/45', 'text-primary-text');
+            other.classList.add('bg-white/[0.05]', 'border-white/[0.12]', 'text-secondary-text');
+          });
+          btn.classList.remove('bg-white/[0.05]', 'border-white/[0.12]', 'text-secondary-text');
+          btn.classList.add('bg-electric-blue/[0.18]', 'border-electric-blue/45', 'text-primary-text');
+
+          let visible = 0;
+          roomCards.forEach(function (card) {
+            const show = subject === 'all' || card.getAttribute('data-subject') === subject;
+            card.hidden = !show;
+            if (show) visible += 1;
+          });
+          roomsCount.textContent = visible + ' available';
+        });
+      });
+
+      function enterRoom(title, meta) {
+        activeRoomTitle.textContent = title;
+        activeRoomMeta.textContent = meta;
+        discoveryView.hidden = true;
+        activeRoomView.hidden = false;
+      }
+
+      document.querySelectorAll('[data-join-room]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const id = btn.getAttribute('data-join-room');
+          const info = roomsData[id];
+          if (info) enterRoom(info.title, info.meta);
+        });
+      });
+
+      leaveRoomBtn.addEventListener('click', function () {
+        activeRoomView.hidden = true;
+        discoveryView.hidden = false;
+      });
+
+      const createModal = document.getElementById('create-room-modal');
+      const openCreateBtn = document.getElementById('open-create-room-btn');
+      const closeCreateBtn = document.getElementById('close-create-modal-btn');
+      const createForm = document.getElementById('create-room-form');
+
+      openCreateBtn.addEventListener('click', function () {
+        createModal.hidden = false;
+      });
+      closeCreateBtn.addEventListener('click', function () {
+        createModal.hidden = true;
+      });
+      createModal.addEventListener('click', function (e) {
+        if (e.target === createModal) createModal.hidden = true;
+      });
+
+      createForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('room-name-input').value.trim() || 'Study Session';
+        const subject = document.getElementById('room-subject-select').value;
+        const visibility = document.getElementById('room-visibility-select').value;
+        createModal.hidden = true;
+        enterRoom(name, 'Host: Maya · ' + subject + ' · ' + visibility);
+      });
+
+      const micBtn = document.getElementById('mic-toggle-btn');
+      const camBtn = document.getElementById('cam-toggle-btn');
+      micBtn.addEventListener('click', function () {
+        const active = micBtn.getAttribute('aria-pressed') === 'true';
+        micBtn.setAttribute('aria-pressed', String(!active));
+        micBtn.querySelector('.material-symbols-outlined').textContent = active ? 'mic_off' : 'mic';
+        micBtn.querySelector('span:last-child').textContent = active ? 'Muted' : 'Mic on';
+      });
+      camBtn.addEventListener('click', function () {
+        const active = camBtn.getAttribute('aria-pressed') === 'true';
+        camBtn.setAttribute('aria-pressed', String(!active));
+        camBtn.querySelector('.material-symbols-outlined').textContent = active ? 'videocam_off' : 'videocam';
+        camBtn.querySelector('span:last-child').textContent = active ? 'Cam off' : 'Cam on';
+      });
+
+      const copyInviteBtn = document.getElementById('copy-invite-btn');
+      const copyInviteLabel = document.getElementById('copy-invite-label');
+      copyInviteBtn.addEventListener('click', function () {
+        copyInviteLabel.textContent = 'Link copied';
+        setTimeout(function () {
+          copyInviteLabel.textContent = 'Copy invite';
+        }, 2000);
+      });
+
+      const resetInviteBtn = document.getElementById('reset-invite-btn');
+      resetInviteBtn.addEventListener('click', function () {
+        resetInviteBtn.textContent = 'Invite link reset';
+        setTimeout(function () {
+          resetInviteBtn.textContent = 'Reset invite link';
+        }, 2000);
+      });
+
+      const safetyNotice = document.getElementById('safety-notice');
+      document.querySelectorAll('.moderation-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          safetyNotice.hidden = !safetyNotice.hidden;
+        });
+      });
+
+      const roomTabBtns = document.querySelectorAll('.room-tab-btn');
+      const chatPanel = document.getElementById('room-chat-panel');
+      const notesPanel = document.getElementById('room-notes-panel');
+      roomTabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const tab = btn.getAttribute('data-room-tab');
+          roomTabBtns.forEach(function (other) {
+            other.setAttribute('aria-selected', 'false');
+            other.classList.remove('bg-electric-blue/[0.18]', 'border-electric-blue/45', 'text-primary-text');
+            other.classList.add('bg-white/[0.05]', 'border-white/[0.12]', 'text-secondary-text');
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.classList.remove('bg-white/[0.05]', 'border-white/[0.12]', 'text-secondary-text');
+          btn.classList.add('bg-electric-blue/[0.18]', 'border-electric-blue/45', 'text-primary-text');
+          chatPanel.hidden = tab !== 'chat';
+          notesPanel.hidden = tab !== 'notes';
+        });
+      });
+
+      const chatForm = document.getElementById('chat-form');
+      const chatInput = document.getElementById('chat-input');
+      const chatMessages = document.getElementById('chat-messages');
+      chatForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const msg = chatInput.value.trim();
+        if (!msg) return;
+        const item = document.createElement('div');
+        item.className = 'rounded-control bg-white/[0.04] border border-white/[0.08] px-md py-sm';
+        item.innerHTML = '<p class="font-label text-label-sm text-cyan">Maya · Just now</p><p class="font-body text-body-md text-primary-text"></p>';
+        item.querySelector('p:last-child').textContent = msg;
+        chatMessages.appendChild(item);
+        chatInput.value = '';
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      });
+    })();
+  </script>
+
+
+</body></html>
